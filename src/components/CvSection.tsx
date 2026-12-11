@@ -3,7 +3,7 @@ import { IDownload, IExternal } from "./Icons";
 const highlights = [
   "Business Analyst, ServiceNow: UAT for 5+ releases, zero critical defects",
   "Owned weekly and monthly KPI reporting for senior leadership",
-  "Three open-source data products with CI and 206 automated tests",
+  "Three open-source data products with CI and 244 automated tests",
   "MSc Data Science, University of Surrey · BTech CS & IT, First Class",
   "Co-author of two published AI papers (2024)",
 ];
@@ -24,7 +24,7 @@ export default function CvSection() {
           <p className="t-micro" style={{ marginTop: 12 }}>PDF · 1 page · A4. Phone number available on request.</p>
         </div>
         <a className="cv-prev reveal" href="/cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the CV PDF">
-          <img src="/img/p/cv-preview.webp" alt="Preview of the first page of Dinesh Kumar Bolla's CV" loading="lazy" width={989} height={1400} />
+          <img src="/img/p/cv-preview.webp" alt="Preview of the first page of Dinesh Kumar Bolla's CV" loading="lazy" width={989} height={1399} />
         </a>
       </div>
       <style>{`

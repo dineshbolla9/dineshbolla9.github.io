@@ -114,7 +114,7 @@ export default function Products() {
               <div className="two">
                 <div>
                   <h4 className="lbl">Live application</h4>
-                  <p className="t-body">Not hosted publicly yet. Hosting needs a deployment account and, for the web services, a production database. Until then it runs locally in a few commands:</p>
+                  <p className="t-body">Not hosted publicly yet. The web products have a production setup (HTTPS, backups) that has been rehearsed locally; going live needs a server and a domain. Until then it runs locally in a few commands:</p>
                   <pre className="code"><ITerminal size={15} /> <code>git clone https://github.com/dineshbolla9/{p.repo}{"\n"}cd {p.repo} && {p.run}</code></pre>
                 </div>
                 <div>

@@ -5,7 +5,7 @@ export default function Footer() {
       <div className="wrap foot-in">
         <div>
           <div style={{ fontWeight: 620 }}>Dinesh Kumar Bolla</div>
-          <p className="t-small" style={{ margin: "6px 0 0", maxWidth: 360 }}>Full-Stack Data &amp; AI Engineer · MSc Data Science, University of Surrey · Guildford, UK</p>
+          <p className="t-small" style={{ margin: "6px 0 0", maxWidth: 360 }}>Full-Stack Data &amp; AI Engineer · MSc Data Science, University of Surrey · UK</p>
         </div>
         <nav aria-label="Footer" className="foot-nav">{sections.slice(1).map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}</nav>
         <div className="foot-nav">
