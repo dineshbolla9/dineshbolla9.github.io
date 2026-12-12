@@ -15,14 +15,14 @@ const concerns: Record<ProductId, { k: string; v: string; s: Status }[]> = {
     { k: "Security", v: "Parameterised, injection-tested queries · accounts, roles, API keys, audit log (in development)", s: "dev" },
   ],
   dq: [
-    { k: "Frontend", v: "Streamlit interface", s: "yes" },
-    { k: "API layer", v: "FastAPI upload endpoints (no authentication, local use)", s: "yes" },
-    { k: "Database", v: "SQLite run history", s: "yes" },
+    { k: "Frontend", v: "Streamlit interface · Next.js web app (runs locally)", s: "yes" },
+    { k: "API layer", v: "FastAPI upload endpoints · web product API with accounts and roles", s: "yes" },
+    { k: "Database", v: "SQLite run history · PostgreSQL in the web product", s: "yes" },
     { k: "Data pipeline", v: "CLI and batch manifests; exit code 2 fails a CI pipeline", s: "yes" },
     { k: "AI / ML", v: "Not used: statistical profiling (IQR outliers), not ML", s: "no" },
     { k: "Infrastructure", v: "Docker image and Compose", s: "yes" },
     { k: "Monitoring", v: "Structured JSON logs · score history · regression check", s: "yes" },
-    { k: "Security", v: "Originals never modified · refuses to overwrite outputs · no auth on API", s: "dev" },
+    { k: "Security", v: "Read-only originals · tenant isolation and audit log in the web product · no independent audit", s: "dev" },
   ],
   tc: [
     { k: "Frontend", v: "Streamlit review UI · Next.js multi-tenant app", s: "yes" },
