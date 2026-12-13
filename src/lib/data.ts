@@ -133,7 +133,7 @@ export const products: Product[] = [
       { v: "63.4%", l: "overall SLA compliance" },
       { v: "69 + 29", l: "pytest tests (web branch) + dbt data tests" },
     ],
-    tests: "pytest: 34 on main, 69 on the web-product branch (PostgreSQL in CI) · 28 shared-package tests · dbt build: PASS=37 WARN=0 ERROR=0 (8 models + 29 tests)",
+    tests: "pytest: 36 on main, 69 on the web-product branch (PostgreSQL in CI) · 28 shared-package tests · dbt build: PASS=37 WARN=0 ERROR=0 (8 models + 29 tests)",
     limits: [
       "98% of incidents were opened March–May 2016; trends outside that window are not representative",
       "Recommendations are associations, not causal claims",
