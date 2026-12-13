@@ -25,7 +25,7 @@ export default function Hero() {
           <dl className="hero-stats">
             <div><dt>Products</dt><dd>3</dd><span>open source, end to end</span></div>
             <div><dt>Real incidents</dt><dd>24,918</dd><span>reconciled into KPIs</span></div>
-            <div><dt>Automated tests</dt><dd>257</dd><span>pytest + dbt across repos</span></div>
+            <div><dt>Automated tests</dt><dd>272</dd><span>pytest + dbt across repos</span></div>
           </dl>
         </div>
         <figure className="hero-visual card glass" aria-label="Illustration: records flow from ingestion to serving; bad records are quarantined and uncertain predictions go to human review">

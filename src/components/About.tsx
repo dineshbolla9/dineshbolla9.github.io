@@ -2,7 +2,7 @@ import { profile, LINKEDIN } from "@/lib/data";
 import { ILinkedin } from "./Icons";
 
 const facts = [
-  { k: "Studying", v: "MSc Data Science with Professional Postgraduate Year, University of Surrey (2026–2028)" },
+  { k: "Studying", v: "MSc Data Science with Professional Practice, University of Surrey (2026–2028)" },
   { k: "Previously", v: "Business Analyst, ServiceNow: UAT on 5+ releases, zero critical defects; leadership KPI reporting" },
   { k: "Research", v: "Co-author of 2 published papers on AI for satellite-image analysis (2024)" },
   { k: "Looking for", v: "A 12-month data placement in the UK from June 2027" },
