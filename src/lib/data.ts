@@ -8,7 +8,7 @@ export const EMAIL = "dineshbolla9@gmail.com";
 
 export const profile = {
   name: "Dinesh Kumar Bolla",
-  role: "Full-Stack Data & AI Engineer",
+  role: "MSc Data Science student · Data & ML engineering",
   status: "Open to a 12-month placement from June 2027 · UK",
   positioning:
     "I build data products end to end: validated ingestion, tested pipelines, machine-learning models that know when to ask a person, and the APIs and web apps around them.",
@@ -62,7 +62,7 @@ export const tech: Tech[] = [
   { id: "postgres", name: "PostgreSQL", cat: "db", used: ["itsi", "dq", "tc"], note: "Multi-tenant storage for the web services; CI tests run against it." },
   { id: "sqlite", name: "SQLite", cat: "db", used: ["dq"], note: "Run history and per-rule trends for regression checks." },
   { id: "sql", name: "SQL", cat: "db", used: ["itsi", "dq"], note: "dbt models, window functions and reconciliation tests." },
-  { id: "pytest", name: "pytest", cat: "security", used: ["itsi", "dq", "tc"], note: "69 + 74 + 57 tests across the three products (plus 28 shared-package tests)." },
+  { id: "pytest", name: "pytest", cat: "security", used: ["itsi", "dq", "tc"], note: "69 + 86 + 60 tests across the three products (plus 28 shared-package tests)." },
   { id: "playwright", name: "Playwright", cat: "security", used: ["dq", "tc"], note: "Browser end-to-end tests against the whole product in Docker." },
   { id: "audit", name: "pip-audit / npm audit", cat: "security", used: ["itsi", "dq", "tc"], note: "Dependency vulnerability checks in CI." },
   { id: "auth", name: "Auth, roles, API keys, audit log", cat: "security", used: ["itsi", "tc"], note: "Accounts, roles, hashed API keys and audit logs in both web services; Argon2 passwords, CSRF protection and rate limits documented for Ticket Triage." },
@@ -193,9 +193,9 @@ export const products: Product[] = [
       { v: "218", l: "issues traced to source rows (customers demo)" },
       { v: "100%", l: "precision and recall on 18 injected defect types" },
       { v: "3.0 s", l: "to validate 1,000,000 rows" },
-      { v: "74 + 28", l: "tests (incl. 2 browser tests) + shared-package tests" },
+      { v: "86 + 28", l: "tests (incl. 2 browser tests) + shared-package tests" },
     ],
-    tests: "pytest: 74 tests (incl. PostgreSQL API tests and 2 Playwright browser tests) · 28 shared-package tests · CI: lint, tests, migrations, dependency audits, Docker builds",
+    tests: "pytest: 86 tests (incl. PostgreSQL API tests and 2 Playwright browser tests) · 28 shared-package tests · CI: lint, tests, migrations, dependency audits, Docker builds",
     limits: [
       "Whole file held in memory: ~2.5 GB peak at 1M rows; larger files need chunked validation",
       "No statistical drift detection beyond rule pass rates",
@@ -253,9 +253,9 @@ export const products: Product[] = [
       { v: "0.425", l: "queue macro F1 vs 0.163 for keyword rules" },
       { v: "0.94", l: "queue confidence threshold for auto-suggest" },
       { v: "0.2 ms", l: "per prediction (p50)" },
-      { v: "57 + 28", l: "tests (incl. 2 browser tests) + shared-package tests" },
+      { v: "60 + 28", l: "tests (incl. 2 browser tests) + shared-package tests" },
     ],
-    tests: "pytest: 57 tests (incl. PostgreSQL and 2 Playwright browser tests) · 28 shared-package tests · browser tests pass in CI against the Docker stack",
+    tests: "pytest: 60 tests (incl. PostgreSQL and 2 Playwright browser tests) · 28 shared-package tests · browser tests pass in CI against the Docker stack",
     limits: [
       "Trained on synthetic, non-commercially licensed tickets (CC BY-NC 4.0); real-world accuracy is unknown",
       "Far from reliable enough to route tickets automatically: every priority prediction goes to review",
@@ -383,7 +383,7 @@ export const practices = [
 ];
 
 export const timeline = [
-  { when: "Sep 2026 – Sep 2028", what: "MSc Data Science with Professional Postgraduate Year", where: "University of Surrey", kind: "edu", detail: "Expected Sep 2028. Seeking a 12-month placement from June 2027." },
+  { when: "Sep 2026 – Sep 2028", what: "MSc Data Science with Professional Practice", where: "University of Surrey", kind: "edu", detail: "Expected Sep 2028. Seeking a 12-month placement from June 2027." },
   { when: "Dec 2026", what: "Three open-source data products", where: "github.com/dineshbolla9", kind: "proj", detail: "IT Service Intelligence, Automated Data Quality and AI Ticket Classification, each with CI." },
   { when: "Jun 2025 – Mar 2026", what: "Business Analyst", where: "ServiceNow · Hyderabad, India", kind: "work", detail: "Led UAT for 5+ platform releases, all live with zero critical defects. Owned weekly and monthly KPI reporting on SLA compliance, incidents and change volumes. Wrote BRD/FRS documents and mapped 10+ workflows." },
   { when: "2021 – 2025", what: "BTech, Computer Science & Information Technology", where: "KL University, India", kind: "edu", detail: "First Class (CGPA 7.87/10). Modules included data warehousing and mining, big data analytics and advanced databases." },

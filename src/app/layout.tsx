@@ -7,11 +7,11 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display:
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 const desc =
-  "Dinesh Kumar Bolla, Full-Stack Data & AI Engineer and MSc Data Science student at the University of Surrey. Three open-source data products: incident analytics, data quality and AI ticket classification.";
+  "Dinesh Kumar Bolla, MSc Data Science student at the University of Surrey, focused on data and ML engineering. Three open-source data products: incident analytics, data quality and AI ticket classification.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Dinesh Kumar Bolla · Full-Stack Data & AI Engineer",
+  title: "Dinesh Kumar Bolla · MSc Data Science student · Data & ML engineering",
   description: desc,
   alternates: { canonical: "/" },
   openGraph: { title: "Dinesh Kumar Bolla · Data & AI Engineering portfolio", description: desc, url: SITE, type: "website", images: [{ url: "/img/og.jpg", width: 1200, height: 300 }] },
@@ -31,7 +31,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Dinesh Kumar Bolla",
-  jobTitle: "Full-Stack Data & AI Engineer",
+  jobTitle: "MSc Data Science student",
   url: SITE,
   sameAs: ["https://github.com/dineshbolla9", "https://www.linkedin.com/in/bolla-dinesh-kumar-801982225/"],
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "KL University" }],

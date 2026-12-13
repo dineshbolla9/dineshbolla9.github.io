@@ -3,7 +3,7 @@ import { IDownload, IExternal } from "./Icons";
 const highlights = [
   "Business Analyst, ServiceNow: UAT for 5+ releases, zero critical defects",
   "Owned weekly and monthly KPI reporting for senior leadership",
-  "Three open-source data products with CI and 257 automated tests",
+  "Three open-source data products with CI and 272 automated tests",
   "MSc Data Science, University of Surrey · BTech CS & IT, First Class",
   "Co-author of two published AI papers (2024)",
 ];
