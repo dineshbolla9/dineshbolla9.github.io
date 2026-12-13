@@ -55,12 +55,12 @@ export default function GitHubLive({ snapshot }: { snapshot: Snapshot | null }) 
   }, [refresh]);
 
   return (
-    <section id="github" className="section" aria-labelledby="gh-title">
+    <section id="github" className="section bg-band-teal" aria-labelledby="gh-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="eyebrow">07 · GitHub</span>
           <h2 id="gh-title" className="t-h2">Live engineering status.</h2>
-          <p className="t-lead">Read directly from the public GitHub API when you open this section. Nothing here is typed in by hand.</p>
+          <p className="t-lead">These figures come straight from the public GitHub API when you open this section.</p>
         </div>
 
         <div className="gh-bar reveal">

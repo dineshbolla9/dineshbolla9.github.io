@@ -35,7 +35,7 @@ export type Tech = { id: string; name: string; cat: Cat; used: ProductId[]; note
 
 export const tech: Tech[] = [
   { id: "minilm", name: "Sentence-Transformers (MiniLM)", cat: "ai", used: ["tc"], note: "Embeddings and a 6-epoch fine-tune of all-MiniLM-L6-v2, compared against classic models." },
-  { id: "torch", name: "PyTorch / Transformers", cat: "ai", used: ["tc"], note: "Used to fine-tune MiniLM on Apple-silicon (MPS)." },
+  { id: "torch", name: "PyTorch / Transformers", cat: "ai", used: ["tc"], note: "Used to fine-tune MiniLM on Apple Silicon (MPS)." },
   { id: "nlp", name: "NLP (TF-IDF)", cat: "ai", used: ["tc"], note: "Word and character TF-IDF features; the selected queue and priority models." },
   { id: "hitl", name: "Human-in-the-loop review", cat: "ai", used: ["tc"], note: "Confidence thresholds chosen on validation data decide what a person must review." },
   { id: "sklearn", name: "scikit-learn", cat: "ml", used: ["tc"], note: "Logistic regression, linear SVM and Complement NB, tuned with grid search." },

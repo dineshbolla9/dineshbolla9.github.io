@@ -19,12 +19,12 @@ const outline = (p: Product) => [
 
 export default function Videos() {
   return (
-    <section id="videos" className="section" aria-labelledby="videos-title">
+    <section id="videos" className="section bg-glow-violet-r" aria-labelledby="videos-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="eyebrow">Videos</span>
           <h2 id="videos-title" className="t-h2">Walkthroughs of the real applications.</h2>
-          <p className="t-lead">Each video is a screen recording of the working product, with captions where supplied. Projects without a recording say so below rather than showing stand-in footage.</p>
+          <p className="t-lead">Each video is a screen recording of the working product, with captions where available. A project without a recording says so, rather than showing stand-in footage.</p>
         </div>
         <div className="vid-grid">
           {products.map((p) => {

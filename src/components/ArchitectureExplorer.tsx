@@ -84,7 +84,7 @@ export default function ArchitectureExplorer() {
   const prod = products.find((p) => p.id === pid)!;
 
   return (
-    <section id="architecture" className="section" aria-labelledby="arch-title">
+    <section id="architecture" className="section bg-band-blue" aria-labelledby="arch-title">
       <div className="wrap" style={{ ["--acc" as string]: prod.accent }}>
         <div className="sec-head reveal">
           <span className="eyebrow">04 · Architecture</span>

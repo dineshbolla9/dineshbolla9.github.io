@@ -11,11 +11,11 @@ const pipeline = [
 
 export default function Engineering() {
   return (
-    <section id="engineering" className="section" aria-labelledby="eng-title">
+    <section id="engineering" className="section bg-glow-teal-l" aria-labelledby="eng-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="eyebrow">05 · Engineering</span>
-          <h2 id="eng-title" className="t-h2">How the work is built, not just what it does.</h2>
+          <h2 id="eng-title" className="t-h2">How these systems are built and tested.</h2>
           <p className="t-lead">The practices that make these systems trustworthy, each with the product where you can see it in the code.</p>
         </div>
         <div className="eng-grid">

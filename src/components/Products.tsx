@@ -27,11 +27,11 @@ export default function Products() {
   const closeLb = useCallback(() => setLb(null), []);
 
   return (
-    <section id="products" className="section" aria-labelledby="prod-title">
+    <section id="products" className="section bg-grid-soft" aria-labelledby="prod-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="eyebrow">03 · Products</span>
-          <h2 id="prod-title" className="t-h2">Three products. Real code, real data, real tests.</h2>
+          <h2 id="prod-title" className="t-h2">Three products, each with its own code, data and tests.</h2>
           <p className="t-lead">Each one is a working system with CI on GitHub. Screenshots are from the running apps; every number comes from the repository.</p>
         </div>
 
@@ -128,7 +128,7 @@ export default function Products() {
             )}
             {tab === "Limitations" && (
               <div>
-                <p className="t-body" style={{ marginTop: 0 }}>Stated in the repository, because knowing what a system can&apos;t do is part of engineering it.</p>
+                <p className="t-body" style={{ marginTop: 0 }}>Each limit is documented in the repository.</p>
                 <ul className="ticks warn">{p.limits.map((l) => <li key={l}><span aria-hidden>!</span>{l}</li>)}</ul>
               </div>
             )}

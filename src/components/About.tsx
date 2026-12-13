@@ -10,11 +10,11 @@ const facts = [
 
 export default function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
+    <section id="about" className="section bg-glow-blue-l" aria-labelledby="about-title">
       <div className="wrap about-grid">
         <div className="reveal">
           <span className="eyebrow">01 · About</span>
-          <h2 id="about-title" className="t-h2" style={{ margin: "14px 0 20px" }}>From fixing the reports to building the systems behind them.</h2>
+          <h2 id="about-title" className="t-h2" style={{ margin: "14px 0 20px" }}>From writing the reports to building the systems behind them.</h2>
           {profile.about.map((p) => <p key={p.slice(0, 20)} className="t-lead" style={{ marginTop: 0 }}>{p}</p>)}
           <a className="btn btn-sm" href={LINKEDIN} target="_blank" rel="noopener noreferrer" style={{ marginTop: 8 }}><ILinkedin size={15} /> LinkedIn profile</a>
         </div>

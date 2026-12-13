@@ -46,11 +46,11 @@ export default function Constellation() {
   const keyAct = (id: string) => (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel(id); } };
 
   return (
-    <section id="technology" className="section" aria-labelledby="tech-title">
+    <section id="technology" className="section bg-band-violet" aria-labelledby="tech-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="eyebrow">02 · Technology</span>
-          <h2 id="tech-title" className="t-h2">A constellation built from real code.</h2>
+          <h2 id="tech-title" className="t-h2">The technologies behind the work.</h2>
           <p className="t-lead">Every technology here is used in at least one of the three products. Pick one to see where, and why.</p>
         </div>
         <div className="const-bar reveal">

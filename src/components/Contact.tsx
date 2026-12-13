@@ -52,12 +52,12 @@ export default function Contact() {
   const copy = async () => { try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} };
 
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
+    <section id="contact" className="section bg-glow-blue-r" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
         <div className="reveal">
           <span className="eyebrow">09 · Contact</span>
           <h2 id="contact-title" className="t-h2" style={{ margin: "14px 0 16px" }}>Let&apos;s talk about data, AI or a placement.</h2>
-          <p className="t-lead">I&apos;m looking for a 12-month data, BI, ML or data-engineering placement in the UK from June 2027, and I&apos;m glad to walk through any of these systems.</p>
+          <p className="t-lead">I&apos;m looking for a 12-month data, BI, ML or data-engineering placement in the UK from June 2027, and I&apos;m happy to walk you through any of these systems.</p>
           <div className="c-links">
             <a href={`mailto:${EMAIL}`}><IMail size={17} /><span>{EMAIL}</span></a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><ILinkedin size={17} /><span>LinkedIn</span></a>

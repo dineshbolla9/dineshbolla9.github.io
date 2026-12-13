@@ -13,7 +13,7 @@ export default function Timeline() {
   const [open, setOpen] = useState<number | null>(2);
   const items = timeline.map((t, i) => ({ ...t, i })).filter((t) => k === "all" || t.kind === k);
   return (
-    <section id="experience" className="section" aria-labelledby="exp-title">
+    <section id="experience" className="section bg-grid-soft" aria-labelledby="exp-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="eyebrow">06 · Experience</span>

@@ -10,11 +10,11 @@ const highlights = [
 
 export default function CvSection() {
   return (
-    <section id="cv" className="section" aria-labelledby="cv-title">
+    <section id="cv" className="section bg-glow-violet-l" aria-labelledby="cv-title">
       <div className="wrap cv-grid">
         <div className="reveal">
           <span className="eyebrow">08 · CV</span>
-          <h2 id="cv-title" className="t-h2" style={{ margin: "14px 0 16px" }}>One page, every claim checkable.</h2>
+          <h2 id="cv-title" className="t-h2" style={{ margin: "14px 0 16px" }}>A one-page CV you can check against the code.</h2>
           <p className="t-lead">The same facts as this site, as a PDF. Every project line links back to code you can run.</p>
           <ul className="cv-hl">{highlights.map((h) => <li key={h}>{h}</li>)}</ul>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
