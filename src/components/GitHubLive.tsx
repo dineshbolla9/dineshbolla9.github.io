@@ -28,9 +28,22 @@ export default function GitHubLive({ snapshot }: { snapshot: Snapshot | null }) 
 
   const ago = (iso: string) => (mounted ? agoRaw(iso) : "");
   const fmt = (iso: string) => (mounted ? fmtRaw(iso) : iso.slice(0, 16).replace("T", " ") + " UTC");
-  const refresh = useCallback(async () => {
+  // The live fetch costs ~20 GitHub API calls per visitor and anonymous calls are
+  // limited per IP, so a fresh result is reused for 15 minutes within the session.
+  const refresh = useCallback(async (force = false) => {
+    const KEY = "gh-live-v1", TTL = 15 * 60 * 1000;
+    if (!force) {
+      try {
+        const c = JSON.parse(sessionStorage.getItem(KEY) || "null") as { at: number; data: Snapshot } | null;
+        if (c && Date.now() - c.at < TTL) { setData(c.data); return; }
+      } catch { /* ignore unavailable storage */ }
+    }
     setState("loading");
-    try { setData(await fetchStatus("live", { cache: "no-store" })); setState("idle"); }
+    try {
+      const s = await fetchStatus("live", { cache: "no-store" });
+      setData(s); setState("idle");
+      try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: s })); } catch { /* ignore */ }
+    }
     catch (e) { setErr((e as Error).message); setState("error"); }
   }, []);
 
@@ -55,7 +68,7 @@ export default function GitHubLive({ snapshot }: { snapshot: Snapshot | null }) 
             {data ? <>Last checked <b style={{ color: "var(--text)" }}>{fmt(data.checkedAt)}</b> {mounted && `(${ago(data.checkedAt)})`} · source: {data.source === "live" ? "GitHub API, live" : "build-time snapshot"}</> : "No data yet."}
             {state === "error" && <span className="err"> · Live refresh failed ({err}). {data ? "Showing the last snapshot." : ""}</span>}
           </div>
-          <button className="btn btn-sm" onClick={refresh} disabled={state === "loading"}><IRefresh size={15} className={state === "loading" ? "spin" : ""} />{state === "loading" ? "Checking…" : "Check now"}</button>
+          <button className="btn btn-sm" onClick={() => refresh(true)} disabled={state === "loading"}><IRefresh size={15} className={state === "loading" ? "spin" : ""} />{state === "loading" ? "Checking…" : "Check now"}</button>
         </div>
 
         <div className="gh-grid">

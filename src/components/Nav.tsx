@@ -33,7 +33,7 @@ export default function Nav() {
   return (
     <header className="nav glass" role="banner">
       <div className="wrap nav-in">
-        <a href="#home" className="brand" aria-label="Dinesh Kumar Bolla, home">
+        <a href="#home" className="brand" aria-label="Dinesh Bolla, home">
           <span className="brand-mark" aria-hidden />
           <span>Dinesh Bolla</span>
         </a>
@@ -44,7 +44,7 @@ export default function Nav() {
         </nav>
         <div className="nav-actions">
           <button className="btn btn-sm btn-ghost search-btn" onClick={() => openPalette()} aria-label="Search and commands">
-            <ISearch size={16} /><span className="hide-sm">Search</span><kbd className="hide-sm">{mac ? "⌘" : "Ctrl"} K</kbd>
+            <ISearch size={16} /><span className="hide-sm">Search</span><kbd className="hide-sm" aria-hidden="true">{mac ? "⌘" : "Ctrl"} K</kbd>
           </button>
           <button className="btn btn-icon btn-ghost tip" data-tip={theme === "dark" ? "Light theme" : "Dark theme"} onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
             {theme === "dark" ? <ISun size={17} /> : <IMoon size={17} />}

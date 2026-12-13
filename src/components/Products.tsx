@@ -55,7 +55,7 @@ export default function Products() {
           ))}
         </div>
 
-        <article id="product-panel" role="tabpanel" aria-label={p.name} className="card ppanel" style={{ ["--acc" as string]: p.accent }}>
+        <div id="product-panel" role="tabpanel" aria-label={p.name} className="card ppanel" style={{ ["--acc" as string]: p.accent }}>
           <header className="pp-head">
             <div>
               <h3 className="t-h3" style={{ margin: 0 }}>{p.name}</h3>
@@ -133,7 +133,7 @@ export default function Products() {
               </div>
             )}
           </div>
-        </article>
+        </div>
       </div>
       {lb !== null && <Lightbox shots={p.shots} index={lb} onIndex={setLb} onClose={closeLb} title={p.name} />}
       <style>{demoStyles + `

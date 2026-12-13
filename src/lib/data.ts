@@ -396,6 +396,7 @@ export const sections = [
   { id: "about", label: "About" },
   { id: "technology", label: "Technology" },
   { id: "products", label: "Products" },
+  { id: "videos", label: "Videos" },
   { id: "architecture", label: "Architecture" },
   { id: "engineering", label: "Engineering" },
   { id: "experience", label: "Experience" },
