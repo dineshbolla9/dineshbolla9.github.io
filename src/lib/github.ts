@@ -14,7 +14,7 @@ export type Snapshot = { checkedAt: string; repos: RepoStatus[]; source: "build"
 const API = "https://api.github.com";
 
 async function j(url: string, init?: RequestInit) {
-  const r = await fetch(url, { ...init, headers: { Accept: "application/vnd.github+json", ...(init?.headers || {}) } });
+  const r = await fetch(url, { ...init, headers: { Accept: "application/vnd.github+json", ...init?.headers } });
   if (!r.ok) throw new Error(`${r.status} ${r.statusText} for ${url.replace(API, "")}`);
   return r.json();
 }

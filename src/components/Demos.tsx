@@ -154,35 +154,3 @@ export function TcDemo() {
   );
 }
 
-export const demoStyles = `
-.demo{display:grid;gap:14px}
-.demo-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.demo-read{text-align:right;min-width:150px}
-.demo-read b{display:block;font-size:26px;letter-spacing:-.02em;font-weight:620}
-.demo-read span{font-size:12.5px;color:var(--muted)}
-.demo-svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
-.demo-svg .ax{font-size:11px;fill:var(--muted);font-family:var(--font-mono)}
-.demo-svg .val{font-size:12px;fill:var(--text);font-weight:600}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{text-align:left;font-weight:550;color:var(--muted);font-size:12.5px;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
-.tbl td{padding:10px 12px;border-bottom:1px solid var(--line)}
-.tbl tr:last-child td{border-bottom:0}
-.calc{display:grid;gap:14px;margin-top:10px;padding:18px;border:1px dashed var(--line2);border-radius:14px}
-.calc-rows{display:grid;gap:8px}
-.calc-row{display:grid;grid-template-columns:auto 1fr 1.4fr auto;gap:12px;align-items:center}
-.calc-rule{color:var(--text2)}
-.calc-out{display:grid;grid-template-columns:auto auto 1fr;gap:20px;align-items:center}
-.calc-out b{display:block;font-size:24px;font-weight:620}
-input[type=range]{width:100%;accent-color:var(--c-blue)}
-.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kv div{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);display:grid;gap:2px}
-.kv span{font-size:12.5px;color:var(--muted)}
-.kv b{font-size:22px;font-weight:620}
-.kv small{font-size:12px;color:var(--muted)}
-.bars{display:grid;gap:9px}
-.bar-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr 50px;gap:12px;align-items:center}
-.bar-track{height:10px;border-radius:9px;background:var(--panel3);overflow:hidden}
-.bar-fill{height:100%;border-radius:9px;transition:width .5s var(--ease)}
-@media (max-width:640px){.calc-row{grid-template-columns:1fr auto}.calc-row .calc-rule{display:none}.calc-out{grid-template-columns:1fr 1fr}.calc-out p{grid-column:1/-1}.kv{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 50px}.bar-row .bar-track{grid-column:1/-1;grid-row:2}}
-`;

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { products, filters, type Filter, type ProductId } from "@/lib/data";
-import { ItsiDemo, DqDemo, TcDemo, demoStyles } from "./Demos";
+import { ItsiDemo, DqDemo, TcDemo } from "./Demos";
 import Lightbox from "./Lightbox";
 import { IGithub, IDoc, ITerminal, IExternal, ICheck } from "./Icons";
 import { selectArch } from "@/lib/ui";
@@ -63,6 +63,8 @@ export default function Products() {
             </div>
             <div className="pp-links">
               <a className="btn btn-sm" href={`https://github.com/dineshbolla9/${p.repo}`} target="_blank" rel="noopener noreferrer"><IGithub size={15} /> Repository</a>
+              <a className="btn btn-sm btn-primary" href={`/projects/${p.repo}/`}>Full case study →</a>
+              <a className="btn btn-sm" href={`/demos/#${p.demo.anchor}`}>Live demo</a>
               <a className="btn btn-sm btn-ghost" href="#architecture" onClick={() => selectArch(p.id)}>Architecture →</a>
             </div>
           </header>
@@ -136,7 +138,7 @@ export default function Products() {
         </div>
       </div>
       {lb !== null && <Lightbox shots={p.shots} index={lb} onIndex={setLb} onClose={closeLb} title={p.name} />}
-      <style>{demoStyles + `
+      <style>{`
         .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
         .pfilters .chip[disabled]{opacity:.4;cursor:not-allowed}
         .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
@@ -152,32 +154,8 @@ export default function Products() {
         .pp-links{display:flex;gap:8px;flex-wrap:wrap}
         .pp-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
         .pp-tabs{margin-bottom:24px}
-        .lbl{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 6px;font-weight:500}
         .pp-ov{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
         .pp-ov .t-body{margin:0 0 18px}
-        .stack{display:flex;flex-wrap:wrap;gap:6px}
-        .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-        .metrics div{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
-        .metrics b{display:block;font-size:24px;letter-spacing:-.02em;font-weight:640;color:var(--text)}
-        .metrics span{font-size:13px;color:var(--muted)}
-        .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-        .ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-        .ticks li{display:grid;grid-template-columns:20px 1fr;gap:8px;color:var(--text2);font-size:15px}
-        .ticks li svg{color:var(--acc);margin-top:4px}
-        .ticks.warn li span{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--c-amber);border:1px solid color-mix(in srgb,var(--c-amber) 40%,transparent);margin-top:3px}
-        .verified{display:flex;gap:8px;align-items:center;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-        .verified svg{color:var(--c-green);flex:none}
-        .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-        .shot{all:unset;box-sizing:border-box;cursor:zoom-in;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);transition:border-color .2s,transform .2s}
-        .shot:hover{border-color:var(--acc);transform:translateY(-2px)}
-        .shot:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-        .shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}
-        .shot span{display:block;padding:9px 12px;font-size:13.5px;color:var(--text2)}
-        .code{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-family:var(--font-mono);font-size:13px;color:var(--text2);overflow-x:auto;white-space:pre;display:flex;gap:10px}
-        .doclinks{display:grid;gap:8px}
-        .doclinks a{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--panel2);transition:border-color .2s}
-        .doclinks a:hover{border-color:var(--acc)}
-        .doclinks a svg:last-child{margin-left:auto;color:var(--muted)}
         @media (max-width:900px){.pcards{grid-template-columns:1fr}.pcard{flex-direction:row}.pcard img{width:38%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.pp-ov,.two{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.ppanel{padding:20px}}
         @media (max-width:520px){.pcard img{display:none}.shots{grid-template-columns:1fr}.metrics b{font-size:20px}}
       `}</style>

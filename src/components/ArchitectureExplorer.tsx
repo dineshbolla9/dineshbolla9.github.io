@@ -37,8 +37,8 @@ const concerns: Record<ProductId, { k: string; v: string; s: Status }[]> = {
 };
 const sLabel: Record<Status, string> = { yes: "Implemented", dev: "In development / partial", no: "Not used" };
 
-export default function ArchitectureExplorer() {
-  const [pid, setPid] = useState<ProductId>("itsi");
+export default function ArchitectureExplorer({ fixed }: { fixed?: ProductId } = {}) {
+  const [pid, setPid] = useState<ProductId>(fixed ?? "itsi");
   const arch = architectures.find((a) => a.product === pid)!;
   const [sel, setSel] = useState(arch.nodes[0].id);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -46,10 +46,11 @@ export default function ArchitectureExplorer() {
   const [wide, setWide] = useState(true);
 
   useEffect(() => {
+    if (fixed) return;
     const on = (e: Event) => { const id = (e as CustomEvent).detail as ProductId; setPid(id); };
     window.addEventListener("select-arch", on);
     return () => window.removeEventListener("select-arch", on);
-  }, []);
+  }, [fixed]);
   useEffect(() => { setSel(arch.nodes[0].id); }, [pid]); // eslint-disable-line
 
   useLayoutEffect(() => {
@@ -87,13 +88,15 @@ export default function ArchitectureExplorer() {
     <section id="architecture" className="section bg-band-blue" aria-labelledby="arch-title">
       <div className="wrap" style={{ ["--acc" as string]: prod.accent }}>
         <div className="sec-head reveal">
-          <span className="eyebrow">04 · Architecture</span>
-          <h2 id="arch-title" className="t-h2">Explore how each system is built.</h2>
-          <p className="t-lead">Drawn from each repository&apos;s architecture document. Select a component to see what it does, what feeds it and what it feeds.</p>
+          <span className="eyebrow">{fixed ? "Architecture" : "04 · Architecture"}</span>
+          <h2 id="arch-title" className="t-h2">{fixed ? "How the system is built." : "Explore how each system is built."}</h2>
+          <p className="t-lead">Drawn from {fixed ? "the" : "each"} repository&apos;s architecture document. Select a component to see what it does, what feeds it and what it feeds.</p>
         </div>
-        <div className="tabs reveal" role="tablist" aria-label="Product architecture" style={{ marginBottom: 18 }}>
-          {products.map((p) => <button key={p.id} role="tab" className="tab" aria-selected={pid === p.id} onClick={() => setPid(p.id)}>{p.name}</button>)}
-        </div>
+        {!fixed && (
+          <div className="tabs reveal" role="tablist" aria-label="Product architecture" style={{ marginBottom: 18 }}>
+            {products.map((p) => <button key={p.id} role="tab" className="tab" aria-selected={pid === p.id} onClick={() => setPid(p.id)}>{p.name}</button>)}
+          </div>
+        )}
 
         <div className="arch-grid reveal">
           <div className="card arch-canvas" ref={boxRef}>

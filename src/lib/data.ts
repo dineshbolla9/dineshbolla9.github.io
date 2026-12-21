@@ -62,7 +62,7 @@ export const tech: Tech[] = [
   { id: "postgres", name: "PostgreSQL", cat: "db", used: ["itsi", "dq", "tc"], note: "Multi-tenant storage for the web services; CI tests run against it." },
   { id: "sqlite", name: "SQLite", cat: "db", used: ["dq"], note: "Run history and per-rule trends for regression checks." },
   { id: "sql", name: "SQL", cat: "db", used: ["itsi", "dq"], note: "dbt models, window functions and reconciliation tests." },
-  { id: "pytest", name: "pytest", cat: "security", used: ["itsi", "dq", "tc"], note: "69 + 86 + 60 tests across the three products (plus 28 shared-package tests)." },
+  { id: "pytest", name: "pytest", cat: "security", used: ["itsi", "dq", "tc"], note: "36 + 86 + 60 tests on the main branches of the three products, plus 28 shared-package tests in each web product." },
   { id: "playwright", name: "Playwright", cat: "security", used: ["dq", "tc"], note: "Browser end-to-end tests against the whole product in Docker." },
   { id: "audit", name: "pip-audit / npm audit", cat: "security", used: ["itsi", "dq", "tc"], note: "Dependency vulnerability checks in CI." },
   { id: "auth", name: "Auth, roles, API keys, audit log", cat: "security", used: ["itsi", "tc"], note: "Accounts, roles, hashed API keys and audit logs in both web services; Argon2 passwords, CSRF protection and rate limits documented for Ticket Triage." },
@@ -92,6 +92,14 @@ export type Product = {
   shots: Shot[];
   docs: { label: string; href: string }[];
   run: string;
+  /** Quick start, verbatim from the repository README. */
+  install: string;
+  /** Engineering decisions, each documented in the repository. */
+  decisions: { d: string; why: string }[];
+  /** pytest tests on the default branch (collected by pytest, or counted from the source for ITSI). */
+  testsMain: number;
+  /** Which live demo on /demos/ exercises this project's logic. */
+  demo: { anchor: string; label: string; what: string };
   dataNote: string;
 };
 
@@ -131,7 +139,7 @@ export const products: Product[] = [
       { v: "24,918", l: "incidents from 141,712 real events" },
       { v: "78.4% → 45.6%", l: "SLA met: routed right first time vs reassigned" },
       { v: "63.4%", l: "overall SLA compliance" },
-      { v: "69 + 29", l: "pytest tests (web branch) + dbt data tests" },
+      { v: "36 + 29", l: "pytest tests + dbt data tests on main" },
     ],
     tests: "pytest: 36 on main, 69 on the web-product branch (PostgreSQL in CI) · 28 shared-package tests · dbt build: PASS=37 WARN=0 ERROR=0 (8 models + 29 tests)",
     limits: [
@@ -158,6 +166,24 @@ export const products: Product[] = [
       { label: "Deployment guide", href: gh("it-service-intelligence-platform", "docs/saas/DEPLOY.md", "commercial") },
     ],
     run: "make all   # or: docker compose up --build",
+    install: `git clone https://github.com/dineshbolla9/it-service-intelligence-platform.git
+cd it-service-intelligence-platform
+make setup            # creates .venv, installs requirements-dev.txt and the package
+source .venv/bin/activate
+itsi run              # download (checksum-verified) → ingest → dbt build → export → insights
+streamlit run dashboard/app.py
+
+# or, with Docker
+docker compose up --build`,
+    decisions: [
+      { d: "DuckDB + dbt instead of a server database", why: "An embedded columnar warehouse needs no infrastructure, and dbt gives tested, documented SQL models with incremental builds." },
+      { d: "Quarantine invalid rows, never drop them", why: "Rows that fail the Pandera contract go to raw.quarantine_events with the reason, so data loss is visible and auditable." },
+      { d: "A second, independent KPI implementation", why: "Every headline KPI is recomputed in pandas from the raw CSV and must match the dbt marts; two implementations agreeing is the evidence the SQL is right." },
+      { d: "File fingerprints for idempotent loads", why: "SHA-256 of each file is logged, so re-running ingestion skips what is already loaded, and a test asserts monthly batches give the same fact table as one full load." },
+      { d: "Report associations, not causes", why: "Recommendations state that reassigned incidents may also be harder ones, rather than claiming reassignment causes SLA breaches." },
+    ],
+    testsMain: 36,
+    demo: { anchor: "incident-analytics", label: "Incident analytics dashboard", what: "Recomputes the KPIs in your browser from 2,269 real events of 423 incidents, with filters." },
     dataNote: "Public UCI dataset #498 (anonymised ServiceNow log), CC BY 4.0",
   },
   {
@@ -193,7 +219,7 @@ export const products: Product[] = [
       { v: "218", l: "issues traced to source rows (customers demo)" },
       { v: "100%", l: "precision and recall on 18 injected defect types" },
       { v: "3.0 s", l: "to validate 1,000,000 rows" },
-      { v: "86 + 28", l: "tests (incl. 2 browser tests) + shared-package tests" },
+      { v: "86 + 28", l: "pytest tests (incl. 2 browser tests) + shared-package tests on main" },
     ],
     tests: "pytest: 86 tests (incl. PostgreSQL API tests and 2 Playwright browser tests) · 28 shared-package tests · CI: lint, tests, migrations, dependency audits, Docker builds",
     limits: [
@@ -219,6 +245,25 @@ export const products: Product[] = [
       { label: "Performance", href: gh("automated-data-quality-platform", "docs/performance.md") },
     ],
     run: "dqp demo && dqp validate ...   # or: docker compose up",
+    install: `git clone https://github.com/dineshbolla9/automated-data-quality-platform.git
+cd automated-data-quality-platform
+make setup            # creates .venv and installs the package with dev tools
+make demo             # generates synthetic data and validates it as a batch
+
+# individual commands
+dqp profile data/demo/customers.csv --suggest drafts/customers.yaml
+dqp validate data/demo/customers.csv --ruleset rulesets/customers.yaml --clean
+make api              # http://localhost:8000/docs
+make ui               # http://localhost:8501`,
+    decisions: [
+      { d: "Read every column as text first", why: "Type problems become reportable issues with a row reference instead of a crash or a silent coercion." },
+      { d: "Rules in YAML, validated by strict Pydantic models", why: "extra=forbid means a typo such as 'requred' fails at load time instead of silently switching a check off." },
+      { d: "A critical-rule gate as well as a score", why: "A weighted score can stay near 100 while a critical rule fails; the gate fails the dataset anyway, and the clean-row rate is reported beside it." },
+      { d: "Safe fixes only, to a separate copy", why: "Only meaning-preserving fixes are applied, to a cleaned copy with a change log, which is then re-validated. The original is never modified." },
+      { d: "Ground-truth evaluation", why: "Defects are injected into known rows and precision and recall are measured against them: 18 defect types, 100% on both." },
+    ],
+    testsMain: 86,
+    demo: { anchor: "data-quality", label: "Data-quality validation playground", what: "A TypeScript port of the engine validates CSV you paste or pick, against rules you can edit." },
     dataNote: "Synthetic demo data with known defects; also run on the real UCI incident log",
   },
   {
@@ -253,7 +298,7 @@ export const products: Product[] = [
       { v: "0.425", l: "queue macro F1 vs 0.163 for keyword rules" },
       { v: "0.94", l: "queue confidence threshold for auto-suggest" },
       { v: "0.2 ms", l: "per prediction (p50)" },
-      { v: "60 + 28", l: "tests (incl. 2 browser tests) + shared-package tests" },
+      { v: "60 + 28", l: "pytest tests (incl. 2 browser tests) + shared-package tests on main" },
     ],
     tests: "pytest: 60 tests (incl. PostgreSQL and 2 Playwright browser tests) · 28 shared-package tests · browser tests pass in CI against the Docker stack",
     limits: [
@@ -278,6 +323,26 @@ export const products: Product[] = [
       { label: "Deployment guide", href: gh("ai-powered-ticket-classification", "docs/saas/DEPLOY.md") },
     ],
     run: "make train && make app   # or: docker compose up --build",
+    install: `python3.13 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt -e .
+ticketclf download          # fetches the dataset and checks its SHA-256
+ticketclf prepare
+ticketclf train --no-transformer
+ticketclf predict "VPN keeps disconnecting after the latest update"
+uvicorn ticketclf.api:app --port 8001        # API, docs at /docs
+streamlit run app/streamlit_app.py           # review UI
+
+# Docker
+docker compose up --build`,
+    decisions: [
+      { d: "Kept TF-IDF over a fine-tuned transformer", why: "The fine-tuned MiniLM scored 0.321 queue macro F1 against 0.425 for TF-IDF + logistic regression on the same test split, and is far slower, so the simpler model was selected." },
+      { d: "Model and threshold chosen on validation only", why: "The test split is used once, for reporting, so the reported scores are not tuned to it." },
+      { d: "Leakage-safe split", why: "Near-duplicate tickets (TF-IDF cosine ≥ 0.6) are grouped and kept on one side of the split, so a ticket and its paraphrase never inflate the score." },
+      { d: "Human review by default", why: "Only queue suggestions above a 0.94 confidence threshold skip review; no priority threshold met its target, so every priority goes to a person." },
+      { d: "Scrub personal data before the model", why: "E-mails, phone, card and IBAN numbers are replaced with typed tokens at training and prediction time, so the model and logs never see them." },
+    ],
+    testsMain: 60,
+    demo: { anchor: "ticket-classifier", label: "Ticket classifier", what: "Trains a Naive Bayes model in your browser on the repository's 920 MIT-licensed synthetic tickets, evaluates it and classifies your text." },
     dataNote: "Synthetic tickets by Tobi Bueck (Hugging Face), CC BY-NC 4.0",
   },
 ];
@@ -391,12 +456,13 @@ export const timeline = [
   { when: "2024", what: "Two published papers", where: "KL University Academic Review", kind: "pub", detail: "Satellite imagery and deep neural architectures for precision water-body segmentation; AI approaches to environmental monitoring." },
 ];
 
+export const TESTS_MAIN = { pytest: 36 + 86 + 60, dbt: 29 };
+
 export const sections = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "technology", label: "Technology" },
   { id: "products", label: "Products" },
-  { id: "videos", label: "Videos" },
   { id: "architecture", label: "Architecture" },
   { id: "engineering", label: "Engineering" },
   { id: "experience", label: "Experience" },

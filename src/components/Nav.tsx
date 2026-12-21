@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { sections } from "@/lib/data";
 import { openPalette, toggleTheme, getTheme, type Theme } from "@/lib/ui";
 import { IMenu, IClose, IMoon, ISun, ISearch, IGithub } from "./Icons";
@@ -9,6 +10,9 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [theme, setT] = useState<Theme>("dark");
   const [mac, setMac] = useState(true);
+  const path = usePathname();
+  const home = path === "/";
+  const href = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   useEffect(() => {
     setT(getTheme());
@@ -33,18 +37,22 @@ export default function Nav() {
   return (
     <header className="nav glass" role="banner">
       <div className="wrap nav-in">
-        <a href="#home" className="brand" aria-label="Dinesh Bolla, home">
+        <a href={home ? "#home" : "/"} className="brand" aria-label="Dinesh Bolla, home">
           <span className="brand-mark" aria-hidden />
           <span>Dinesh Bolla</span>
         </a>
         <nav aria-label="Primary" className="nav-links">
-          {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? "true" : undefined}>{s.label}</a>
+          {sections.slice(1, 4).map((s) => (
+            <a key={s.id} href={href(s.id)} aria-current={home && active === s.id ? "true" : undefined}>{s.label}</a>
+          ))}
+          <a href="/demos/" aria-current={path.startsWith("/demos") ? "page" : undefined}>Demos</a>
+          {sections.slice(4).map((s) => (
+            <a key={s.id} href={href(s.id)} aria-current={home && active === s.id ? "true" : undefined}>{s.label}</a>
           ))}
         </nav>
         <div className="nav-actions">
-          <button className="btn btn-sm btn-ghost search-btn" onClick={() => openPalette()} aria-label="Search and commands">
-            <ISearch size={16} /><span className="hide-sm">Search</span><kbd className="hide-sm" aria-hidden="true">{mac ? "⌘" : "Ctrl"} K</kbd>
+          <button className="btn btn-sm btn-ghost search-btn" onClick={() => openPalette()} aria-label="Search">
+            <ISearch size={16} /><span className="hide-sm">Search</span><kbd className="hide-sm" aria-hidden="true" data-k={`${mac ? "⌘" : "Ctrl"} K`} />
           </button>
           <button className="btn btn-icon btn-ghost tip" data-tip={theme === "dark" ? "Light theme" : "Dark theme"} onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
             {theme === "dark" ? <ISun size={17} /> : <IMoon size={17} />}
@@ -58,8 +66,9 @@ export default function Nav() {
       {open && (
         <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
           {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} onClick={() => setOpen(false)} aria-current={active === s.id ? "true" : undefined}>{s.label}</a>
+            <a key={s.id} href={href(s.id)} onClick={() => setOpen(false)} aria-current={home && active === s.id ? "true" : undefined}>{s.label}</a>
           ))}
+          <a href="/demos/" onClick={() => setOpen(false)} aria-current={path.startsWith("/demos") ? "page" : undefined}>Live demos</a>
         </nav>
       )}
       <style>{`
@@ -73,7 +82,7 @@ export default function Nav() {
         .nav-links a[aria-current]{color:var(--text);background:var(--panel2)}
         .nav-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
         .search-btn{border-color:var(--line);color:var(--muted)}
-        .search-btn kbd{margin-left:4px}
+        .search-btn kbd{margin-left:4px}.search-btn kbd::before{content:attr(data-k)}
         .menu-btn{display:none}
         .mobile-menu{display:grid;padding:8px 16px 16px;border-top:1px solid var(--line);max-height:calc(100vh - 64px);overflow:auto}
         .mobile-menu a{padding:12px 8px;text-decoration:none;border-bottom:1px solid var(--line);color:var(--text2)}

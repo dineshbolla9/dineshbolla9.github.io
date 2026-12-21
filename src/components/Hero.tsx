@@ -1,6 +1,6 @@
 import HeroCanvas from "./HeroCanvas";
 import Scene3D from "./Scene3D";
-import { profile, LINKEDIN } from "@/lib/data";
+import { profile, LINKEDIN, TESTS_MAIN } from "@/lib/data";
 import { IArrow, IDownload, IGithub, ILinkedin, IMail } from "./Icons";
 
 export default function Hero() {
@@ -21,6 +21,7 @@ export default function Hero() {
           </p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#products">Explore my work <IArrow size={16} /></a>
+            <a className="btn" href="/demos/">Try the live demos</a>
             <a className="btn" href="/cv.pdf" download="Dinesh-Kumar-Bolla-CV.pdf"><IDownload size={16} /> Download my CV</a>
             <a className="btn" href="#contact"><IMail size={16} /> Contact me</a>
             <a className="btn btn-ghost" href="https://github.com/dineshbolla9" target="_blank" rel="noopener noreferrer"><IGithub size={16} /> View GitHub</a>
@@ -29,7 +30,7 @@ export default function Hero() {
           <dl className="hero-stats">
             <div><dt>Products</dt><dd className="hs-val">3</dd><dd className="hs-note">open source, end to end</dd></div>
             <div><dt>Real incidents</dt><dd className="hs-val">24,918</dd><dd className="hs-note">reconciled into KPIs</dd></div>
-            <div><dt>Automated tests</dt><dd className="hs-val">272</dd><dd className="hs-note">pytest + dbt across repos</dd></div>
+            <div><dt>Automated tests</dt><dd className="hs-val">{TESTS_MAIN.pytest + TESTS_MAIN.dbt}</dd><dd className="hs-note">pytest + dbt on main, CI passing</dd></div>
           </dl>
         </div>
         <figure className="hero-visual card glass" aria-label="Illustration: records flow from ingestion to serving; bad records are quarantined and uncertain predictions go to human review">

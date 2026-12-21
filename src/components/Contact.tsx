@@ -1,24 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL, LINKEDIN } from "@/lib/data";
+import { validateContact as validate, isSpam, type ContactFields as F, type ContactErrors as Errs } from "@/lib/contact";
 import { IMail, ILinkedin, IGithub, ICheck } from "./Icons";
 
 // If NEXT_PUBLIC_CONTACT_ENDPOINT is set at build time (e.g. a Formspree form URL),
 // the form posts there and only reports success when the service confirms it.
 // Otherwise it hands the message to the visitor's email app and says exactly that.
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "";
-
-type F = { name: string; email: string; org: string; message: string; website: string };
-type Errs = Partial<Record<keyof F, string>>;
-
-function validate(f: F): Errs {
-  const e: Errs = {};
-  if (f.name.trim().length < 2) e.name = "Please enter your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "Please enter a valid email address.";
-  if (f.message.trim().length < 20) e.message = "Please write at least 20 characters.";
-  if (f.message.length > 4000) e.message = "Please keep it under 4,000 characters.";
-  return e;
-}
 
 export default function Contact() {
   const [f, setF] = useState<F>({ name: "", email: "", org: "", message: "", website: "" });
@@ -33,7 +22,7 @@ export default function Contact() {
     e.preventDefault();
     const v = validate(f); setErrs(v);
     if (Object.keys(v).length) { (document.getElementById(`c-${Object.keys(v)[0]}`) as HTMLElement | null)?.focus(); return; }
-    if (f.website || Date.now() - t0.current < 2500) { setState("blocked"); return; } // honeypot / too fast
+    if (isSpam(f, Date.now() - t0.current)) { setState("blocked"); return; } // honeypot / too fast
     const subject = `Portfolio enquiry from ${f.name.trim()}${f.org.trim() ? ` (${f.org.trim()})` : ""}`;
     if (ENDPOINT) {
       setState("sending");

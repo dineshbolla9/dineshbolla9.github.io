@@ -110,7 +110,7 @@ export default function HeroCanvas() {
 
     readColors(); layout(); draw();
     const ro = new ResizeObserver(() => { layout(); draw(); }); ro.observe(cv);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }); io.observe(cv);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); }); io.observe(cv);
     const vis = () => (document.hidden ? stop() : start());
     const onTheme = () => { readColors(); draw(); };
     const mv = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (reduce) draw(); };
