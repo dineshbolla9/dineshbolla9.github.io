@@ -4,3 +4,11 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# local tooling
+.claude/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
