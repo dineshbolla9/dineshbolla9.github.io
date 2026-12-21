@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans as sans } from "geist/font/sans";
+import { GeistMono as mono } from "geist/font/mono";
 import "./globals.css";
 import { SITE } from "@/lib/data";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 const desc =
   "Dinesh Kumar Bolla, MSc Data Science student at the University of Surrey, focused on data and ML engineering. Three open-source data products: incident analytics, data quality and AI ticket classification.";
@@ -14,8 +13,9 @@ export const metadata: Metadata = {
   title: "Dinesh Kumar Bolla · MSc Data Science student · Data & ML engineering",
   description: desc,
   alternates: { canonical: "/" },
-  openGraph: { title: "Dinesh Kumar Bolla · Data & AI Engineering portfolio", description: desc, url: SITE, type: "website", images: [{ url: "/img/og.jpg", width: 1200, height: 300 }] },
-  twitter: { card: "summary_large_image", title: "Dinesh Kumar Bolla · Data & AI Engineering", description: desc, images: ["/img/og.jpg"] },
+  openGraph: { title: "Dinesh Kumar Bolla · Data & AI Engineering portfolio", description: desc, url: SITE, type: "website", siteName: "Dinesh Kumar Bolla", locale: "en_GB", images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "Dinesh Kumar Bolla: Data and AI engineering portfolio" }] },
+  twitter: { card: "summary_large_image", title: "Dinesh Kumar Bolla · Data & AI Engineering", description: desc, images: ["/og/home.png"] },
+  authors: [{ name: "Dinesh Kumar Bolla", url: SITE }],
   icons: { icon: "/icon.svg" },
 };
 
@@ -32,6 +32,8 @@ const jsonLd = {
   "@type": "Person",
   name: "Dinesh Kumar Bolla",
   jobTitle: "MSc Data Science student",
+  email: "mailto:dineshbolla9@gmail.com",
+  knowsAbout: ["Data engineering", "Machine learning", "Data quality", "Python", "SQL", "dbt", "FastAPI", "Next.js"],
   url: SITE,
   sameAs: ["https://github.com/dineshbolla9", "https://www.linkedin.com/in/bolla-dinesh-kumar-801982225/"],
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "KL University" }],
