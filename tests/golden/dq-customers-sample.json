@@ -1,0 +1,170 @@
+{
+ "score": 95.92892487629328,
+ "passed": false,
+ "clean_row_rate": 0.23076923076923073,
+ "critical_failed": true,
+ "dimension_scores": {
+  "completeness": 98.95104895104896,
+  "consistency": 92.3076923076923,
+  "uniqueness": 87.17948717948718,
+  "validity": 95.8086785009862
+ },
+ "rules": {
+  "signup_date.type": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "date_of_birth.type": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "marketing_opt_in.type": {
+   "evaluated": 13,
+   "failed": 1,
+   "severity": "high"
+  },
+  "customer_id.required": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "critical"
+  },
+  "customer_id.unique": {
+   "evaluated": 13,
+   "failed": 2,
+   "severity": "critical"
+  },
+  "customer_id.format": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "medium"
+  },
+  "first_name.required": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "first_name.length": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "low"
+  },
+  "last_name.required": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "last_name.length": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "low"
+  },
+  "email.required": {
+   "evaluated": 13,
+   "failed": 1,
+   "severity": "high"
+  },
+  "email.format": {
+   "evaluated": 12,
+   "failed": 1,
+   "severity": "medium"
+  },
+  "phone.format": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "low"
+  },
+  "postcode.format": {
+   "evaluated": 13,
+   "failed": 1,
+   "severity": "medium"
+  },
+  "segment.required": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "segment.allowed_values": {
+   "evaluated": 13,
+   "failed": 2,
+   "severity": "medium"
+  },
+  "signup_date.required": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "signup_date.date_range": {
+   "evaluated": 13,
+   "failed": 1,
+   "severity": "high"
+  },
+  "date_of_birth.date_range": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "marketing_opt_in.required": {
+   "evaluated": 13,
+   "failed": 0,
+   "severity": "high"
+  },
+  "dob_before_signup": {
+   "evaluated": 13,
+   "failed": 1,
+   "severity": "high"
+  },
+  "dataset.duplicate_rows": {
+   "evaluated": 13,
+   "failed": 1,
+   "severity": "medium"
+  }
+ },
+ "issues": [
+  [
+   4,
+   "customer_id.unique"
+  ],
+  [
+   5,
+   "email.format"
+  ],
+  [
+   6,
+   "segment.allowed_values"
+  ],
+  [
+   7,
+   "segment.allowed_values"
+  ],
+  [
+   8,
+   "email.required"
+  ],
+  [
+   9,
+   "signup_date.date_range"
+  ],
+  [
+   10,
+   "dob_before_signup"
+  ],
+  [
+   11,
+   "postcode.format"
+  ],
+  [
+   12,
+   "customer_id.unique"
+  ],
+  [
+   12,
+   "dataset.duplicate_rows"
+  ],
+  [
+   13,
+   "marketing_opt_in.type"
+  ]
+ ]
+}
