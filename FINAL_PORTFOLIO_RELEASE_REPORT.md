@@ -44,12 +44,11 @@ Branch `feat/portfolio-v4` (from `main@5185861`). Date of last verification: 202
 
 ## 5. Blockers and decisions for you
 
-1. Merge to `main` to deploy (production). **Not done; needs your approval.** Deployed-site verification is therefore NOT DONE.
+1. ~~Merge and deploy~~ **Done (approved).** `main` fast-forwarded to a5fad04; the Deploy workflow published it. Verified on the live site: `/`, `/demos/`, the three `/projects/*/` pages, `/cv.pdf` (application/pdf), `/og/home.png`, `/og/linkedin-banner.png`, `/robots.txt`, `/sitemap.xml` all return 200; a missing path returns 404; canonical and og:image point at https://dineshbolla9.github.io; no horizontal overflow on `/demos/`. CI on the branch (run #1) was green. Not re-run against the live site: the Playwright suite and external social-card scrapers (LinkedIn Post Inspector).
 2. Contact delivery needs a form-service endpoint (free tiers exist); set `NEXT_PUBLIC_CONTACT_ENDPOINT`.
 3. Custom domain / professional email: not purchased (cost). GitHub Pages is free and sufficient.
 4. LinkedIn: draft in `docs/LINKEDIN_LAUNCH.md`; not posted.
 5. Python apps are not hosted (cost/infrastructure); demos are browser ports instead.
-6. Push: `gh` auth is invalid and the GitHub connector failed, so the branch may need pushing by you.
 
 ## 6. Maintenance
 
