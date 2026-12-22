@@ -4,6 +4,16 @@ Portfolio of Dinesh Kumar Bolla: three open-source data products, in-browser dem
 
 Next.js 16 (static export) · React 19 · TypeScript · hand-written CSS · Three.js (hero, loaded on demand). No cookies, no analytics, no tracking.
 
+
+## Screenshots
+
+Captured from the live site with `node scripts/screenshots.mjs` (dark theme, reduced motion).
+
+| Home | Live demos |
+|---|---|
+| ![Home page, desktop](docs/screenshots/home-desktop.png) | ![Demos page, desktop](docs/screenshots/demos-desktop.png) |
+| ![Project case study, desktop](docs/screenshots/project-desktop.png) | ![Home page, mobile](docs/screenshots/home-mobile.png) |
+
 ## What's here
 
 | Route | Content |
