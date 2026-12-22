@@ -53,3 +53,11 @@ Branch `feat/portfolio-v4` (from `main@5185861`). Date of last verification: 202
 ## 6. Maintenance
 
 See README: checks, rollback (re-run deploy on an earlier commit or `git revert`), content updates in `src/lib/data.ts`, dependency updates via Dependabot PRs gated by CI.
+
+
+## Addendum: post-deploy audits (2026-12-22)
+
+- `npm audit`: 0 vulnerabilities.
+- Lighthouse (live site, headless Chrome, simulated throttling): accessibility 100 on `/` and a project page, 99 on `/demos/` (heading-order; fixed afterwards, to be re-checked on the live site once deployed); best practices 100 and SEO 100 on all three pages tested. Performance 100 on `/demos/` and the project page, 76 on `/` (mobile and desktop). On `/`: LCP 1.2 s mobile, CLS 0, but total blocking time 1,110 ms mobile / 570 ms desktop, mostly page hydration (a 229 KB framework chunk) plus one unattributed long task. **Known issue, not fixed:** reducing it needs lazy hydration of below-the-fold sections. Lab numbers, not field data.
+- Cross-browser e2e (Playwright): Chromium desktop, Pixel 7, WebKit desktop and iPhone 14 profiles all pass the full suite. **Firefox not verified**: the Playwright Firefox build would not launch on this machine ("Could not find profile folder"); it is not in the config.
+- Still not done: manual screen-reader testing, README screenshots.

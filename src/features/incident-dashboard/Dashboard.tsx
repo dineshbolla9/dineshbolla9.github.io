@@ -80,7 +80,7 @@ export default function Dashboard() {
               </div>
               <div className="dm-split">
                 <div>
-                  <h4 className="t-h4" style={{ margin: "0 0 6px" }}>SLA met, by number of reassignments</h4>
+                  <h3 className="t-h4" style={{ margin: "0 0 6px" }}>SLA met, by number of reassignments</h3>
                   <svg viewBox={`0 0 ${W} ${H}`} className="demo-svg" role="img" aria-label={`Bar chart: ${bars.map((b) => `${b.k} reassignments, ${b.n} incidents, ${pct(b.sla)} met SLA`).join("; ")}`}>
                     {[0, 50, 100].map((g) => { const y = H - pad - ((H - pad * 2) * g) / 100; return <g key={g}><line x1={pad} x2={W - 6} y1={y} y2={y} stroke="var(--line)" /><text x={pad - 6} y={y + 4} textAnchor="end" className="ax">{g}%</text></g>; })}
                     {bars.map((b, i) => {
@@ -97,7 +97,7 @@ export default function Dashboard() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="t-h4" style={{ margin: "0 0 6px" }}>By priority</h4>
+                  <h3 className="t-h4" style={{ margin: "0 0 6px" }}>By priority</h3>
                   <div className="tbl-wrap">
                     <table className="tbl">
                       <thead><tr><th scope="col">Priority</th><th scope="col">Resolved</th><th scope="col">SLA met</th><th scope="col">Median time</th></tr></thead>

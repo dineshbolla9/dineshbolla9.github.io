@@ -112,7 +112,7 @@ export default function Classifier() {
         <div className="dm-pred" aria-live="polite">
           {out ? (
             <>
-              <div className="dm-label-row"><h4 className="t-h4" style={{ margin: 0 }}>Suggested queue</h4>
+              <div className="dm-label-row"><h3 className="t-h4" style={{ margin: 0 }}>Suggested queue</h3>
                 <span className={`badge ${out.q.confidence >= threshold ? "" : "warn"}`}><span className={`dot ${out.q.confidence >= threshold ? "" : "amber"}`} />{out.q.confidence >= threshold ? "Auto-suggest" : "Send to a person"} at {threshold}</span>
               </div>
               <div className="bars">
@@ -129,7 +129,7 @@ export default function Classifier() {
           {model && atT && (
             <div className="dm-thr">
               <div className="dm-label-row">
-                <h4 className="t-h4" style={{ margin: 0 }}>Review policy on held-out tickets</h4>
+                <h3 className="t-h4" style={{ margin: 0 }}>Review policy on held-out tickets</h3>
                 <div className="tabs" role="radiogroup" aria-label="Target">
                   {(["priority", "queue"] as const).map((t) => <button key={t} type="button" role="radio" aria-checked={target === t} className="tab" onClick={() => setTarget(t)}>{t === "queue" ? "Queue" : "Priority"}</button>)}
                 </div>

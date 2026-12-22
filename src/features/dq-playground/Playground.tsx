@@ -91,7 +91,7 @@ export default function Playground() {
             <div className="dm-stack">
               <div>
                 <div className="dm-label-row">
-                  <h4 className="t-h4" style={{ margin: 0 }}>Issues by row</h4>
+                  <h3 className="t-h4" style={{ margin: 0 }}>Issues by row</h3>
                   <label className="t-small dm-inline">Severity
                     <select className="input dm-select" value={sev} onChange={(e) => setSev(e.target.value as Severity | "all")}>
                       <option value="all">All</option>{SEV_ORDER.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -117,7 +117,7 @@ export default function Playground() {
               </div>
               <div>
                 <div className="dm-label-row">
-                  <h4 className="t-h4" style={{ margin: 0 }}>Rule results</h4>
+                  <h3 className="t-h4" style={{ margin: 0 }}>Rule results</h3>
                   <label className="t-small dm-inline"><input type="checkbox" checked={onlyFailed} onChange={(e) => setOnlyFailed(e.target.checked)} /> failing only</label>
                 </div>
                 <div className="tbl-wrap dm-scroll" tabIndex={0} aria-label="Rule results table">
